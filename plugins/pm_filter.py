@@ -196,6 +196,12 @@ async def next_page(bot, query):
                 InlineKeyboardButton("ɴᴇxᴛ ⪼", callback_data=f"next_{req}_{key}_{n_offset}")
             ],
         )
+		    btn.append([
+        InlineKeyboardButton(
+            '🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚',
+            url='https://hdmovie4u.site.je'
+        )
+    ])
     if settings["link"]:
         links = ""
         for file_num, file in enumerate(files, start=offset+1):
