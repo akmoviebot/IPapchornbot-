@@ -323,8 +323,12 @@ async def start(client:Client, message):
             )
             btn = [[
                 InlineKeyboardButton("✛ ᴡᴀᴛᴄʜ & ᴅᴏᴡɴʟᴏᴀᴅ ✛", callback_data=f'stream#{file.file_id}')
-            ]]
-            toDel = await client.send_cached_media(
+            ],[
+    InlineKeyboardButton(
+        '🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚',
+        url='https://hdmovie4u.site.je' )
+    ]]
+       toDel = await client.send_cached_media(
                 chat_id=message.from_user.id,
                 file_id=file.file_id,
                 caption=f_caption,
@@ -363,7 +367,9 @@ async def start(client:Client, message):
     )
     btn = [[
         InlineKeyboardButton("✛ ᴡᴀᴛᴄʜ & ᴅᴏᴡɴʟᴏᴀᴅ ✛", callback_data=f'stream#{file_id}')
-    ]]
+    ],[
+    InlineKeyboardButton('🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚', url='https://hdmovie4u.site.je')
+]]
     toDel=await client.send_cached_media(
         chat_id=message.from_user.id,
         file_id=file_id,
