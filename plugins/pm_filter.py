@@ -793,6 +793,9 @@ async def cb_handler(client: Client, query: CallbackQuery):
             InlineKeyboardButton('🎁 ɢᴇᴛ ᴘʀᴇᴍɪᴜᴍ ғʀᴇᴇ 🎁', callback_data=f'free_premium#{query.from_user.id}')
         ],
         [
+            InlineKeyboardButton('🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚', url='https://hdmovie4u.site.je')
+        ],
+	    [
             InlineKeyboardButton('🎭 ʏᴏᴜʀ ᴘᴏɪɴᴛs ✨', callback_data=f'point#{query.from_user.id}'),
             InlineKeyboardButton('🫠 ᴀʙᴏᴜᴛ 🚩', callback_data=f'about')
         ],
@@ -859,7 +862,10 @@ async def cb_handler(client: Client, query: CallbackQuery):
         await query.message.edit_text(
             script.ABOUT_TEXT.format(query.from_user.mention(),temp.B_LINK),
             reply_markup = InlineKeyboardMarkup(
-                [[InlineKeyboardButton('⋞ ʜᴏᴍᴇ', callback_data='start')]]
+                [
+    [InlineKeyboardButton('🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚', url='https://hdmovie4u.site.je')],
+    [InlineKeyboardButton('⌂ HOME', callback_data='start')]
+				]
                 ),
             disable_web_page_preview = True
         )
