@@ -321,21 +321,19 @@ async def start(client:Client, message):
                 file_size=get_size(file.file_size),
                 file_caption=file.caption
             )
-                    btn = [[
-            InlineKeyboardButton("✛ ᴡᴀᴛᴄʜ & ᴅᴏᴡɴʟᴏᴀᴅ ✛", callback_data=f'stream#{file.file_id}')
-        ], [
-            InlineKeyboardButton(
-                '🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚',
-                url='https://hdmovie4u.site.je'
-            )
-        ]]
-       toDel = await client.send_cached_media(
+                                btn = [[
+                InlineKeyboardButton("✛ ᴡᴀᴛᴄʜ & ᴅᴏᴡɴʟᴏᴀᴅ ✛", callback_data=f'stream#{file.file_id}')
+            ], [
+                InlineKeyboardButton('🎬 𝙀𝙣𝙩𝙚𝙧 𝙈𝙤𝙫𝙞𝙚 𝙕𝙤𝙣𝙚', url='https://hdmovie4u.site.je')
+            ]]
+
+            toDel = await client.send_cached_media(
                 chat_id=message.from_user.id,
                 file_id=file.file_id,
                 caption=f_caption,
                 reply_markup=InlineKeyboardMarkup(btn)
             )
-            files_to_delete.append(toDel)
+            files_to_delete.append(toDel) 
 
         delCap = "<b>ᴀʟʟ {} ғɪʟᴇs ᴡɪʟʟ ʙᴇ ᴅᴇʟᴇᴛᴇᴅ ᴀғᴛᴇʀ {} ᴛᴏ ᴀᴠᴏɪᴅ ᴄᴏᴘʏʀɪɢʜᴛ ᴠɪᴏʟᴀᴛɪᴏɴs!</b>".format(len(files_to_delete), f'{FILE_AUTO_DEL_TIMER / 60} ᴍɪɴᴜᴛᴇs' if FILE_AUTO_DEL_TIMER >= 60 else f'{FILE_AUTO_DEL_TIMER} sᴇᴄᴏɴᴅs')
         afterDelCap = "<b>ᴀʟʟ {} ғɪʟᴇs ᴀʀᴇ ᴅᴇʟᴇᴛᴇᴅ ᴀғᴛᴇʀ {} ᴛᴏ ᴀᴠᴏɪᴅ ᴄᴏᴘʏʀɪɢʜᴛ ᴠɪᴏʟᴀᴛɪᴏɴs!</b>".format(len(files_to_delete), f'{FILE_AUTO_DEL_TIMER / 60} ᴍɪɴᴜᴛᴇs' if FILE_AUTO_DEL_TIMER >= 60 else f'{FILE_AUTO_DEL_TIMER} sᴇᴄᴏɴᴅs')
