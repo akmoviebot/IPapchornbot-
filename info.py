@@ -26,6 +26,8 @@ DATABASE_URI = environ.get('DATABASE_URI', "mongodb+srv://sv6019244:sandhu0123@c
 
 DATABASE_NAME = environ.get('DATABASE_NAME', "Sandhu")
 COLLECTION_NAME = environ.get('COLLECTION_NAME', 'Akmovie')
+SECOND_DATABASE_URI = environ.get('SECOND_DATABASE_URI', "")
+SECOND_DATABASE_NAME = environ.get('SECOND_DATABASE_NAME', DATABASE_NAME)
 LOG_API_CHANNEL = int(environ.get('LOG_API_CHANNEL', '-1002455407773'))
 QR_CODE = environ.get('QR_CODE', 'https://envs.sh/fmh.jpg')
 START_IMG = environ.get('START_IMG', 'https://envs.sh/cXS.jpg')
