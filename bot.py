@@ -4,7 +4,7 @@ import pytz
 from typing import Union, Optional, AsyncGenerator
 from aiohttp import web
 from pyrogram import Client, types
-from database.ia_filterdb import Media
+from database.ia_filterdb import ensure_all_indexes
 from database.users_chats_db import db
 from info import API_ID, API_HASH, ADMINS, BOT_TOKEN, LOG_CHANNEL, PORT
 from utils import temp
@@ -30,7 +30,7 @@ class Bot(Client):
         temp.BANNED_USERS = b_users
         temp.BANNED_CHATS = b_chats
         await super().start()
-        await Media.ensure_indexes()
+        await ensure_all_indexes()
         me = await self.get_me()
         temp.ME = me.id
         temp.U_NAME = me.username
