@@ -3,9 +3,9 @@ import psutil
 from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from pyrogram.errors.exceptions.bad_request_400 import MessageTooLong
-from info import ADMINS, LOG_CHANNEL, USERNAME
+from info import ADMINS, LOG_CHANNEL, USERNAME, SECOND_DATABASE_URI
 from database.users_chats_db import db
-from database.ia_filterdb import Media, get_files_db_size
+from database.ia_filterdb import get_total_files_count, get_files_db_size
 from utils import get_size, get_readable_time, temp
 from Script import script
 
@@ -91,10 +91,10 @@ async def get_ststs(bot, message):
     users = await db.total_users_count()
     groups = await db.total_chat_count()
     size = get_size(await db.get_db_size())
-    free = get_size(536870912)
-    files = await Media.count_documents()
+    free = get_size(536870912 * (2 if SECOND_DATABASE_URI else 1))
+    files = await get_total_files_count()
     db2_size = get_size(await get_files_db_size())
-    db2_free = get_size(536870912)
+    db2_free = get_size(536870912 * (2 if SECOND_DATABASE_URI else 1))
     uptime = get_readable_time(time.time() - temp.START_TIME)
     ram = psutil.virtual_memory().percent
     cpu = psutil.cpu_percent()
